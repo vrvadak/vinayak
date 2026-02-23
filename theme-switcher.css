@@ -1,0 +1,287 @@
+/* Theme Switcher Styles */
+.theme-switcher {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 15px;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.theme-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.theme-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: inherit;
+    transition: all 0.3s ease;
+    z-index: -1;
+}
+
+.theme-btn:hover::before {
+    transform: scale(1.1);
+}
+
+.theme-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Matrix Theme */
+.theme-matrix {
+    background: linear-gradient(135deg, #00ff00, #00cc00);
+    color: #000;
+}
+
+.theme-matrix::before {
+    background: linear-gradient(135deg, #00ff00, #00cc00);
+}
+
+/* Cyberpunk Theme */
+.theme-cyberpunk {
+    background: linear-gradient(135deg, #ff006e, #8338ec);
+    color: #fff;
+}
+
+.theme-cyberpunk::before {
+    background: linear-gradient(135deg, #ff006e, #8338ec);
+}
+
+/* Terminal Theme */
+.theme-terminal {
+    background: linear-gradient(135deg, #ffb700, #ff8c00);
+    color: #000;
+}
+
+.theme-terminal::before {
+    background: linear-gradient(135deg, #ffb700, #ff8c00);
+}
+
+/* Quantum Theme */
+.theme-quantum {
+    background: linear-gradient(135deg, #7209b7, #06ffa5);
+    color: #fff;
+}
+
+.theme-quantum::before {
+    background: linear-gradient(135deg, #7209b7, #06ffa5);
+}
+
+/* Theme Active State */
+.theme-btn.active {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px currentColor;
+}
+
+.theme-btn.active::before {
+    transform: scale(1.2);
+}
+
+/* Theme Transition Animation */
+@keyframes theme-transition {
+    0% { opacity: 0; transform: scale(0.8) rotate(180deg); }
+    50% { opacity: 0.5; transform: scale(1.1) rotate(90deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.theme-transitioning {
+    animation: theme-transition 0.8s ease-in-out;
+}
+
+/* Matrix Theme Specific Styles */
+body.matrix-theme {
+    --primary-color: #00ff00;
+    --secondary-color: #00cc00;
+    --accent-color: #00ff00;
+    --bg-color: #000000;
+    --text-color: #00ff00;
+    --card-bg: rgba(0, 255, 0, 0.1);
+    --border-color: #00ff00;
+}
+
+/* Cyberpunk Theme Specific Styles */
+body.cyberpunk-theme {
+    --primary-color: #ff006e;
+    --secondary-color: #8338ec;
+    --accent-color: #ff00ff;
+    --bg-color: #1a0033;
+    --text-color: #ff00ff;
+    --card-bg: rgba(255, 0, 110, 0.1);
+    --border-color: #ff006e;
+}
+
+/* Terminal Theme Specific Styles */
+body.terminal-theme {
+    --primary-color: #ffb700;
+    --secondary-color: #ff8c00;
+    --accent-color: #ffb700;
+    --bg-color: #1a1a00;
+    --text-color: #ffb700;
+    --card-bg: rgba(255, 183, 0, 0.1);
+    --border-color: #ffb700;
+}
+
+/* Quantum Theme Specific Styles */
+body.quantum-theme {
+    --primary-color: #7209b7;
+    --secondary-color: #06ffa5;
+    --accent-color: #06ffa5;
+    --bg-color: #0a0a2e;
+    --text-color: #06ffa5;
+    --card-bg: rgba(114, 9, 183, 0.1);
+    --border-color: #7209b7;
+}
+
+/* Apply theme variables */
+body.matrix-theme .milky-way-bg {
+    background: radial-gradient(ellipse at bottom, #001100 0%, #000000 100%);
+}
+
+body.cyberpunk-theme .milky-way-bg {
+    background: radial-gradient(ellipse at bottom, #1a0033 0%, #0d001a 100%);
+}
+
+body.terminal-theme .milky-way-bg {
+    background: radial-gradient(ellipse at bottom, #1a1a00 0%, #0d0d00 100%);
+}
+
+body.quantum-theme .milky-way-bg {
+    background: radial-gradient(ellipse at bottom, #0a0a2e 0%, #050515 100%);
+}
+
+/* Theme-specific star colors */
+body.matrix-theme .stars-layer {
+    filter: hue-rotate(120deg) saturate(2);
+}
+
+body.cyberpunk-theme .stars-layer {
+    filter: hue-rotate(280deg) saturate(1.5);
+}
+
+body.terminal-theme .stars-layer {
+    filter: hue-rotate(45deg) saturate(1.2) sepia(0.3);
+}
+
+body.quantum-theme .stars-layer {
+    filter: hue-rotate(200deg) saturate(1.8);
+}
+
+/* Theme-specific nebula colors */
+body.matrix-theme .nebula-1 {
+    background: radial-gradient(circle, #00ff00, #00cc00, #009900);
+}
+
+body.matrix-theme .nebula-2 {
+    background: radial-gradient(circle, #00ff00, #00cc00, #006600);
+}
+
+body.cyberpunk-theme .nebula-1 {
+    background: radial-gradient(circle, #ff006e, #8338ec, #ff00ff);
+}
+
+body.cyberpunk-theme .nebula-2 {
+    background: radial-gradient(circle, #ff00ff, #ff006e, #8338ec);
+}
+
+body.terminal-theme .nebula-1 {
+    background: radial-gradient(circle, #ffb700, #ff8c00, #ff6600);
+}
+
+body.terminal-theme .nebula-2 {
+    background: radial-gradient(circle, #ffb700, #ff8c00, #ff4400);
+}
+
+body.quantum-theme .nebula-1 {
+    background: radial-gradient(circle, #7209b7, #06ffa5, #00ffff);
+}
+
+body.quantum-theme .nebula-2 {
+    background: radial-gradient(circle, #06ffa5, #7209b7, #ff00ff);
+}
+
+/* Theme-specific code blocks */
+body.matrix-theme .code-block {
+    border-color: #00ff00 !important;
+    color: #00ff00 !important;
+    background: rgba(0, 0, 0, 0.9) !important;
+    font-family: 'Courier New', monospace;
+}
+
+body.cyberpunk-theme .code-block {
+    border-color: #ff00ff !important;
+    color: #ff00ff !important;
+    background: rgba(26, 0, 51, 0.9) !important;
+}
+
+body.terminal-theme .code-block {
+    border-color: #ffb700 !important;
+    color: #ffb700 !important;
+    background: rgba(26, 26, 0, 0.9) !important;
+}
+
+body.quantum-theme .code-block {
+    border-color: #06ffa5 !important;
+    color: #06ffa5 !important;
+    background: rgba(10, 10, 46, 0.9) !important;
+}
+
+/* Theme-specific navigation */
+body.matrix-theme .navbar {
+    background-color: rgba(0, 0, 0, 0.9) !important;
+    border-bottom-color: #00ff00 !important;
+}
+
+body.cyberpunk-theme .navbar {
+    background-color: rgba(26, 0, 51, 0.9) !important;
+    border-bottom-color: #ff006e !important;
+}
+
+body.terminal-theme .navbar {
+    background-color: rgba(26, 26, 0, 0.9) !important;
+    border-bottom-color: #ffb700 !important;
+}
+
+body.quantum-theme .navbar {
+    background-color: rgba(10, 10, 46, 0.9) !important;
+    border-bottom-color: #7209b7 !important;
+}
+
+/* Theme-specific buttons */
+body.matrix-theme .btn-primary {
+    background: linear-gradient(135deg, #00ff00, #00cc00) !important;
+    color: #000 !important;
+}
+
+body.cyberpunk-theme .btn-primary {
+    background: linear-gradient(135deg, #ff006e, #8338ec) !important;
+    color: #fff !important;
+}
+
+body.terminal-theme .btn-primary {
+    background: linear-gradient(135deg, #ffb700, #ff8c00) !important;
+    color: #000 !important;
+}
+
+body.quantum-theme .btn-primary {
+    background: linear-gradient(135deg, #7209b7, #06ffa5) !important;
+    color: #fff !important;
+}

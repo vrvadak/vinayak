@@ -1,0 +1,22 @@
+{
+  "name": "vinayak-pandya-portfolio",
+  "version": "1.0.0",
+  "description": "Professional portfolio website for Vinayak Pandya - AI Developer & Assistant Professor",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "build": "echo 'Build complete - static files ready'"
+  },
+  "keywords": [
+    "portfolio",
+    "ai-developer",
+    "assistant-professor",
+    "machine-learning",
+    "python",
+    "web-development"
+  ],
+  "author": "Vinayak Pandya",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {}
+}

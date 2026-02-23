@@ -1,0 +1,343 @@
+/* 3D Milky Way Background */
+.milky-way-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+}
+
+.starfield-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.stars-layer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+        radial-gradient(2px 2px at 40px 70px, #ddd, transparent),
+        radial-gradient(1px 1px at 50px 50px, #fff, transparent),
+        radial-gradient(1px 1px at 80px 10px, #fff, transparent),
+        radial-gradient(2px 2px at 130px 80px, #eee, transparent),
+        radial-gradient(1px 1px at 110px 120px, #ddd, transparent);
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    animation: stars-move 200s linear infinite;
+}
+
+.stars-1 {
+    opacity: 0.5;
+    animation-duration: 100s;
+}
+
+.stars-2 {
+    opacity: 0.3;
+    animation-duration: 150s;
+    animation-direction: reverse;
+}
+
+.stars-3 {
+    opacity: 0.2;
+    animation-duration: 200s;
+}
+
+.nebula {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.15;
+    mix-blend-mode: screen;
+}
+
+.nebula-1 {
+    top: 10%;
+    left: 10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #ff006e, #8338ec, #3a86ff);
+    animation: nebula-float 20s infinite ease-in-out;
+}
+
+.nebula-2 {
+    bottom: 20%;
+    right: 10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, #06ffa5, #00b4d8, #7209b7);
+    animation: nebula-float 25s infinite ease-in-out 5s;
+}
+
+.floating-code-blocks {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: auto;
+}
+
+.code-block {
+    position: absolute;
+    padding: 8px 12px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    animation: code-float 15s infinite ease-in-out;
+}
+
+.code-block-1 {
+    top: 20%;
+    left: 15%;
+    border-color: #00ff88;
+    color: #00ff88;
+    animation-delay: 0s;
+}
+
+.code-block-2 {
+    top: 40%;
+    right: 20%;
+    border-color: #ff00ff;
+    color: #ff00ff;
+    animation-delay: 3s;
+}
+
+.code-block-3 {
+    bottom: 30%;
+    left: 25%;
+    border-color: #00ffff;
+    color: #00ffff;
+    animation-delay: 6s;
+}
+
+.code-block-4 {
+    top: 60%;
+    right: 15%;
+    border-color: #ffff00;
+    color: #ffff00;
+    animation-delay: 9s;
+}
+
+.code-block:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 0 20px currentColor;
+    z-index: 10;
+}
+
+.code-block::after {
+    content: attr(data-code);
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.9);
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.code-block:hover::after {
+    opacity: 1;
+}
+
+/* Coder Theme Navigation */
+.navbar {
+    background-color: rgba(10, 10, 15, 0.9) !important;
+    border-bottom: 1px solid #1e293b !important;
+    backdrop-filter: blur(10px);
+}
+
+.nav-link {
+    color: #94a3b8 !important;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #00ff88 !important;
+}
+
+.nav-btn {
+    background: linear-gradient(135deg, #00ff88, #00b4d8, #7209b7) !important;
+    color: #000 !important;
+}
+
+/* Neon Glow Effects */
+.neon-glow {
+    box-shadow: 0 0 10px #00ff88, 0 0 20px #00ff88, 0 0 30px #00ff88 !important;
+}
+
+.cyber-border {
+    border: 1px solid #00ff88 !important;
+    box-shadow: 0 0 5px #00ff88, inset 0 0 5px rgba(0, 255, 136, 0.2) !important;
+}
+
+/* Terminal Styles */
+.terminal-prompt {
+    color: #00ff88 !important;
+    font-family: 'Courier New', monospace;
+}
+
+.terminal-cursor {
+    animation: blink 1s infinite;
+}
+
+.typing-text {
+    font-family: 'Courier New', monospace;
+}
+
+.glitch-text {
+    position: relative;
+    color: #00ff88 !important;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.glitch-text::before {
+    animation: glitch-1 0.5s infinite;
+    color: #ff00ff;
+    z-index: -1;
+}
+
+.glitch-text::after {
+    animation: glitch-2 0.5s infinite;
+    color: #00ffff;
+    z-index: -2;
+}
+
+/* Holographic Card */
+.holographic-card {
+    background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 180, 216, 0.1), rgba(114, 9, 183, 0.1)) !important;
+    border: 1px solid rgba(0, 255, 136, 0.3) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 255, 136, 0.2) !important;
+}
+
+/* Neon Skill Tags */
+.neon-purple {
+    background-color: rgba(114, 9, 183, 0.2) !important;
+    color: #7209b7 !important;
+    border: 1px solid #7209b7 !important;
+}
+
+.neon-blue {
+    background-color: rgba(0, 180, 216, 0.2) !important;
+    color: #00b4d8 !important;
+    border: 1px solid #00b4d8 !important;
+}
+
+.neon-green {
+    background-color: rgba(0, 255, 136, 0.2) !important;
+    color: #00ff88 !important;
+    border: 1px solid #00ff88 !important;
+}
+
+.neon-pink {
+    background-color: rgba(255, 0, 110, 0.2) !important;
+    color: #ff006e !important;
+    border: 1px solid #ff006e !important;
+}
+
+.neon-cyan {
+    background-color: rgba(0, 255, 255, 0.2) !important;
+    color: #00ffff !important;
+    border: 1px solid #00ffff !important;
+}
+
+.neon-yellow {
+    background-color: rgba(255, 255, 0, 0.2) !important;
+    color: #ffff00 !important;
+    border: 1px solid #ffff00 !important;
+}
+
+/* Hero Section Updates */
+.milky-way-hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.cosmic-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+}
+
+.glitch-container {
+    margin-bottom: 24px;
+}
+
+.btn-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-icon {
+    font-size: 18px;
+}
+
+/* Animations */
+@keyframes stars-move {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-2000px); }
+}
+
+@keyframes nebula-float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(30px, -30px) scale(1.1); }
+    50% { transform: translate(-20px, 20px) scale(0.9); }
+    75% { transform: translate(-30px, -10px) scale(1.05); }
+}
+
+@keyframes code-float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    25% { transform: translateY(-20px) rotate(5deg); }
+    50% { transform: translateY(10px) rotate(-3deg); }
+    75% { transform: translateY(-15px) rotate(2deg); }
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+@keyframes glitch-1 {
+    0%, 100% { clip-path: inset(0 0 0 0); }
+    25% { clip-path: inset(20% 0 30% 0); }
+    50% { clip-path: inset(50% 0 20% 0); }
+    75% { clip-path: inset(10% 0 60% 0); }
+}
+
+@keyframes glitch-2 {
+    0%, 100% { clip-path: inset(0 0 0 0); }
+    25% { clip-path: inset(60% 0 10% 0); }
+    50% { clip-path: inset(20% 0 50% 0); }
+    75% { clip-path: inset(30% 0 20% 0); }
+}
